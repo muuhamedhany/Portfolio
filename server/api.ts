@@ -1,9 +1,9 @@
 import type { IncomingMessage, ServerResponse } from 'http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { sql } from './db.ts';
-import { verifyGoogleToken, signAdminJwt, verifyAdminSession, setAuthCookie, clearAuthCookie } from './auth.ts';
-import { getGitHubContributions } from './github.ts';
+import { sql } from './db.js';
+import { verifyGoogleToken, signAdminJwt, verifyAdminSession, setAuthCookie, clearAuthCookie } from './auth.js';
+import { getGitHubContributions } from './github.js';
 
 /**
  * Helper to parse JSON body from incoming request

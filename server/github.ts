@@ -5,7 +5,7 @@ import {
   buildContributionsResponse,
   getSnapshotContributions,
   parseJogruberResponse,
-} from '../src/sections/about/githubContributionsSnapshot.ts';
+} from '../src/sections/about/githubContributionsSnapshot.js';
 
 export type { ContributionDay, ContributionWeek, GitHubContributionsResponse };
 

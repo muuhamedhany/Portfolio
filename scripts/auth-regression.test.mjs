@@ -1,14 +1,50 @@
 import assert from 'node:assert/strict';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
 import { Readable } from 'node:stream';
 import { test } from 'node:test';
-import { readApiJson } from '../src/lib/api/response.ts';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { transformWithEsbuild } from 'vite';
 
-// Import the production entry point under native ESM, using dummy configuration.
+// Test emitted JavaScript without bundling or rewriting imports, like Vercel.
+// Loading .ts sources directly would miss missing-module errors in production.
 process.env.DATABASE_URL = 'postgresql://test:test@localhost/test';
 process.env.JWT_SECRET = 'test-only-secret-for-auth-regression';
 process.env.ADMIN_EMAIL = 'admin@example.test';
 process.env.VITE_GOOGLE_CLIENT_ID = 'test-client';
-const { default: handler } = await import('../api/[...route].ts');
+const root = fileURLToPath(new URL('../', import.meta.url));
+const cacheDir = path.join(root, 'node_modules', '.cache');
+await mkdir(cacheDir, { recursive: true });
+const outputDir = await mkdtemp(path.join(cacheDir, 'portfolio-api-'));
+let handler;
+let readApiJson;
+try {
+  await writeFile(path.join(outputDir, 'package.json'), '{"type":"module"}');
+  const sources = [
+    'api/[...route].ts',
+    'server/api.ts',
+    'server/auth.ts',
+    'server/db.ts',
+    'server/github.ts',
+    'src/sections/about/githubContributionsSnapshot.ts',
+    'src/lib/api/response.ts',
+  ];
+  await Promise.all(sources.map(async (source) => {
+    const filename = path.join(root, source);
+    const { code } = await transformWithEsbuild(await readFile(filename, 'utf8'), filename, {
+      loader: 'ts',
+      format: 'esm',
+      target: 'node22',
+    });
+    const destination = path.join(outputDir, source.replace(/\.ts$/, '.js'));
+    await mkdir(path.dirname(destination), { recursive: true });
+    await writeFile(destination, code);
+  }));
+  ({ default: handler } = await import(pathToFileURL(path.join(outputDir, 'api/[...route].js')).href));
+  ({ readApiJson } = await import(pathToFileURL(path.join(outputDir, 'src/lib/api/response.js')).href));
+} finally {
+  await rm(outputDir, { recursive: true, force: true });
+}
 
 async function requestApi(url, { method = 'GET', body, rawBody } = {}) {
   const req = Readable.from(rawBody === undefined ? [] : [rawBody]);
