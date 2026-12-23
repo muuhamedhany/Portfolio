@@ -2,9 +2,11 @@ import { neon } from '@neondatabase/serverless';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import fs from 'node:fs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const lo2taCairo = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/sections/projects/lo2taCairo.json'), 'utf8'));
 
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
@@ -91,7 +93,7 @@ const INITIAL_PROJECTS = [
   },
   {
     id: "nokhba",
-    index: "02",
+    index: "03",
     name: "Nokhba",
     category: "web",
     short_blurb:
@@ -149,11 +151,11 @@ const INITIAL_PROJECTS = [
       { src: "/projects/Nokhba-Registration.png", alt: "Nokhba Role-Based Onboarding", title: "Role-Based Registration & Onboarding" },
     ],
     featured: false,
-    sort_order: 2,
+    sort_order: 3,
   },
   {
     id: "car-rental",
-    index: "03",
+    index: "04",
     name: "Car Rental Platform",
     category: "web",
     short_blurb:
@@ -199,11 +201,11 @@ const INITIAL_PROJECTS = [
       { src: "/projects/CarRentalTeam.png", alt: "Car Rental Team Page", title: "Team Showcase" },
     ],
     featured: false,
-    sort_order: 3,
+    sort_order: 4,
   },
   {
     id: "pure-store",
-    index: "04",
+    index: "05",
     name: "Pure Store",
     category: "web",
     short_blurb:
@@ -258,11 +260,11 @@ const INITIAL_PROJECTS = [
       { src: "/projects/PureStoreCart.png", alt: "Pure Store Shopping Cart", title: "Shopping Cart & Checkout" },
     ],
     featured: false,
-    sort_order: 4,
+    sort_order: 5,
   },
   {
     id: "workout-diet-app",
-    index: "05",
+    index: "06",
     name: "Workout & Diet App",
     category: "design",
     short_blurb:
@@ -295,11 +297,11 @@ const INITIAL_PROJECTS = [
       alt: "ShapeUp Preview",
     },
     featured: false,
-    sort_order: 5,
+    sort_order: 6,
   },
   {
     id: "vitality-ai",
-    index: "06",
+    index: "07",
     name: "VitalityAI",
     category: "web",
     short_blurb:
@@ -324,11 +326,30 @@ const INITIAL_PROJECTS = [
       alt: "VitalityAI landing page preview",
     },
     featured: false,
-    sort_order: 6,
+    sort_order: 7,
   },
 ];
 
+INITIAL_PROJECTS.push({
+  id: 'lo2ta-cairo',
+  index: lo2taCairo.index,
+  name: lo2taCairo.name,
+  category: lo2taCairo.category,
+  short_blurb: lo2taCairo.shortBlurb,
+  blurb: lo2taCairo.blurb,
+  tags: lo2taCairo.tags,
+  stack_groups: lo2taCairo.stackGroups,
+  links: lo2taCairo.links,
+  preview_image: lo2taCairo.previewImage,
+  gallery_images: lo2taCairo.galleryImages,
+  featured: false,
+  sort_order: 2,
+});
+
 async function runMigration() {
+  const onlyId = process.argv.find((arg) => arg.startsWith('--only='))?.slice('--only='.length);
+  const projectsToSeed = onlyId ? INITIAL_PROJECTS.filter((p) => p.id === onlyId) : INITIAL_PROJECTS;
+  if (projectsToSeed.length === 0) throw new Error(`Unknown project: ${onlyId}`);
   console.log('⚡ Connecting to Neon PostgreSQL...');
 
   // 1. Ensure Table Exists
@@ -356,7 +377,7 @@ async function runMigration() {
   console.log('✅ Table "projects" checked/created.');
 
   // 2. Upsert each project
-  for (const p of INITIAL_PROJECTS) {
+  for (const p of projectsToSeed) {
     await sql`
       INSERT INTO projects (
         id, index, name, category, short_blurb, blurb,

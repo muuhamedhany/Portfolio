@@ -37,6 +37,7 @@ import {
   SiGsap,
 } from "react-icons/si";
 import { getMediaUrl } from "@/lib/utils/media";
+import lo2taCairo from "./lo2taCairo.json";
 
 /* ─── Types ─── */
 export interface ProjectLink {
@@ -170,8 +171,9 @@ export const PROJECTS: Project[] = [
     })),
     featured: true,
   },
+  lo2taCairo as Project,
   {
-    index: "02",
+    index: "03",
     name: "Nokhba",
     category: "web",
     shortBlurb:
@@ -232,7 +234,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    index: "03",
+    index: "04",
     name: "Car Rental Platform",
     category: "web",
     shortBlurb:
@@ -281,7 +283,7 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
-    index: "04",
+    index: "05",
     name: "Pure Store",
     category: "web",
     shortBlurb:
@@ -339,7 +341,7 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
-    index: "05",
+    index: "06",
     name: "Workout & Diet App",
     category: "design",
     shortBlurb: "UI/UX case study — research-driven design, user flows, and a high-fidelity prototype. NTI graduation project.",
@@ -371,7 +373,7 @@ export const PROJECTS: Project[] = [
     }
   },
   {
-    index: "06",
+    index: "07",
     name: "VitalityAI",
     category: "web",
     shortBlurb: "Frontend contribution to an AI wellness platform — responsive UI, animation polish, and landing page refinement.",
@@ -417,6 +419,7 @@ export const TAG_ICON: Record<string, IconType> = {
   "Neon": SiPostgresql,
   "Cloudflare R2": SiCloudflare,
   "Cloudflare": SiCloudflare,
+  "Cloudflare Workers": SiCloudflare,
   "Prisma": SiPrisma,
   "React Native": SiReact,
   "React Native Expo": SiReact,
@@ -478,6 +481,7 @@ export const STACK_ITEM_ICON: Record<string, IconType> = {
   "Cloudflare R2 Storage": SiCloudflare,
   "Cloudflare R2": SiCloudflare,
   "Cloudflare CDN": SiCloudflare,
+  "Cloudflare Workers": SiCloudflare,
   "Cloudflare": SiCloudflare,
   "Supabase": SiSupabase,
   "Supabase JS": SiSupabase,

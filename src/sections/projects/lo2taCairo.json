@@ -1,0 +1,110 @@
+{
+  "index": "02",
+  "name": "Lo2taCairo",
+  "category": "web",
+  "shortBlurb": "Arabic real estate marketplace for Egypt, connecting buyers and renters with reviewed listings across all 27 governorates.",
+  "blurb": "Full-stack, mobile-first property marketplace with an Arabic RTL interface. Buyers browse sale, rental and installment-resale listings, filter by location, budget and property type, and save properties for comparison. Owners submit listings through a guided form, while administrators review submissions, manage availability and track requests. Includes property photo galleries, custom property requests and a commission calculator. Built with Next.js, Supabase authentication, Postgres and private media storage, deployed on Cloudflare Workers.",
+  "tags": [
+    "Next.js 16",
+    "React 19",
+    "TypeScript",
+    "Supabase",
+    "Cloudflare",
+    "Tailwind CSS v4",
+    "Framer Motion"
+  ],
+  "stackGroups": [
+    {
+      "label": "Frontend Core",
+      "icon": "frontend",
+      "items": [
+        {
+          "name": "Next.js 16",
+          "shortName": "Next 16"
+        },
+        {
+          "name": "React 19",
+          "shortName": "React 19"
+        },
+        {
+          "name": "TypeScript",
+          "shortName": "TS"
+        },
+        {
+          "name": "Tailwind CSS v4",
+          "shortName": "Tailwind v4"
+        }
+      ]
+    },
+    {
+      "label": "Backend & Data",
+      "icon": "backend",
+      "items": [
+        {
+          "name": "Supabase",
+          "shortName": "Supabase"
+        },
+        {
+          "name": "PostgreSQL",
+          "shortName": "Postgres"
+        },
+        {
+          "name": "Supabase Storage",
+          "shortName": "Storage"
+        }
+      ]
+    },
+    {
+      "label": "UI & Animations",
+      "icon": "web",
+      "items": [
+        {
+          "name": "Framer Motion",
+          "shortName": "Motion"
+        },
+        {
+          "name": "Phosphor Icons",
+          "shortName": "Icons"
+        }
+      ]
+    },
+    {
+      "label": "Deployment & Edge",
+      "icon": "deploy",
+      "items": [
+        {
+          "name": "Cloudflare Workers",
+          "shortName": "Workers"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Live",
+      "href": "https://lo2tacairo.com/",
+      "icon": "live"
+    }
+  ],
+  "previewImage": {
+    "src": "/projects/Lo2taCairo-Homepage.png",
+    "alt": "Lo2taCairo Arabic real estate homepage with property search and a residential cityscape"
+  },
+  "galleryImages": [
+    {
+      "src": "/projects/Lo2taCairo-Homepage.png",
+      "alt": "Lo2taCairo Arabic homepage with property search and a residential cityscape",
+      "title": "Arabic RTL Homepage & Property Search"
+    },
+    {
+      "src": "/projects/Lo2taCairo-Property.png",
+      "alt": "Lo2taCairo sample property details with photo gallery, pricing and enquiry actions",
+      "title": "Property Details & Photo Gallery"
+    },
+    {
+      "src": "/projects/Lo2taCairo-Dashboard.png",
+      "alt": "Lo2taCairo account dashboard with saved properties, listings and notifications",
+      "title": "Owner Account & Listing Management"
+    }
+  ]
+}
