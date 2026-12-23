@@ -1,6 +1,7 @@
 import type { Project } from '@/sections/projects/projectsData';
 import { PROJECTS as STATIC_PROJECTS } from '@/sections/projects/projectsData';
 import { getMediaUrl } from '@/lib/utils/media';
+import { readApiJson } from './response';
 
 export interface AuthUser {
   email: string;
@@ -39,7 +40,7 @@ export async function fetchProjectsApi(): Promise<Project[]> {
     if (!res.ok) {
       throw new Error(`Failed to fetch projects: ${res.statusText}`);
     }
-    const data = await res.json();
+    const data = await readApiJson(res);
     if (data && Array.isArray(data.projects) && data.projects.length > 0) {
       return data.projects.map(normalizeProjectMedia);
     }
@@ -57,7 +58,7 @@ export async function createProjectApi(project: Partial<Project>): Promise<Proje
     body: JSON.stringify(project),
   });
 
-  const data = await res.json();
+  const data = await readApiJson(res);
   if (!res.ok) {
     throw new Error(data.error || 'Failed to create project');
   }
@@ -71,7 +72,7 @@ export async function updateProjectApi(id: string, project: Partial<Project>): P
     body: JSON.stringify(project),
   });
 
-  const data = await res.json();
+  const data = await readApiJson(res);
   if (!res.ok) {
     throw new Error(data.error || 'Failed to update project');
   }
@@ -83,7 +84,7 @@ export async function deleteProjectApi(id: string): Promise<void> {
     method: 'DELETE',
   });
 
-  const data = await res.json();
+  const data = await readApiJson(res);
   if (!res.ok) {
     throw new Error(data.error || 'Failed to delete project');
   }
@@ -96,7 +97,7 @@ export async function loginWithGoogleApi(token: string, isAccessToken: boolean =
     body: JSON.stringify(isAccessToken ? { accessToken: token } : { credential: token }),
   });
 
-  const data = await res.json();
+  const data = await readApiJson(res);
   if (!res.ok) {
     throw new Error(data.error || 'Google login failed');
   }
@@ -107,7 +108,7 @@ export async function checkAuthStatusApi(): Promise<AuthUser | null> {
   try {
     const res = await fetch('/api/auth/me');
     if (!res.ok) return null;
-    const data = await res.json();
+    const data = await readApiJson(res);
     return data.authenticated ? data.user : null;
   } catch {
     return null;

@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { sql, DbProject } from './db.ts';
+import { sql } from './db.ts';
 import { verifyGoogleToken, signAdminJwt, verifyAdminSession, setAuthCookie, clearAuthCookie } from './auth.ts';
 import { getGitHubContributions } from './github.ts';
 
@@ -9,6 +9,20 @@ import { getGitHubContributions } from './github.ts';
  * Helper to parse JSON body from incoming request
  */
 async function parseBody<T = any>(req: IncomingMessage): Promise<T> {
+  // Vercel parses JSON before invoking the handler; its stream is already consumed.
+  const existingBody = (req as IncomingMessage & { body?: unknown }).body;
+  if (existingBody !== undefined) {
+    if (typeof existingBody === 'string' || Buffer.isBuffer(existingBody)) {
+      const text = existingBody.toString();
+      try {
+        return (text ? JSON.parse(text) : {}) as T;
+      } catch {
+        throw new Error('Invalid JSON payload');
+      }
+    }
+    return (existingBody ?? {}) as T;
+  }
+
   return new Promise((resolve, reject) => {
     let body = '';
     req.on('data', (chunk) => {
